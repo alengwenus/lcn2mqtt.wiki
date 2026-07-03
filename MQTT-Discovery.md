@@ -130,7 +130,7 @@ devices:
 | `sensor` | `sensors` | `variable1`–`variable12`, `setpoint1`–`setpoint2`, `threshold*`, `led1`–`led12` | Read-only |
 | `number` | `numbers` | `variable1`–`variable12`, `setpoint1`–`setpoint2`, `threshold*` | Read/write |
 | `select` | `selects` | `led1`–`led12` | Options: `on`, `off`, `blink`, `flicker` |
-| `cover` | `covers` | `motor1`–`motor4` | Open/close/stop |
+| `cover` | `covers` | `motor1`–`motor4`, `motor_outputs` | Open/close/stop |
 | `climate` | `climates` | setpoint + variable | `temperature` must be a setpoint; `current_temperature` must be a variable |
 
 ---
