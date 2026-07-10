@@ -25,6 +25,7 @@ LCN Bus  ←→  LCN-PCHK Gateway  ←→  lcn2mqtt  ←→  MQTT Broker  ←→
 | **LCN-PCHK gateway** | Provides TCP/IP access to the LCN bus (e.g., LCN-VISU, LCN-PKE, LCN-PCHK). Required. |
 | **MQTT broker** | e.g. [Mosquitto](https://mosquitto.org/). Required. |
 | **Docker** ≥ 24 | For the recommended Docker deployment. |
+| **Portainer** ≥ 2.28 | Only for the Portainer stack deployment. |
 | **Python** ≥ 3.13 | Only for a local installation without Docker. |
 
 Any home automation software with MQTT support is compatible. Home Assistant is recommended for full discovery support.

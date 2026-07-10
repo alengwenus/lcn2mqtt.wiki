@@ -1,168 +1,181 @@
 # Configuration
 
-## Configuration loading order
-
-Settings are loaded in the following priority order (highest wins):
+lcn2mqtt can be configured in three different ways:
 
 1. **Environment variables** (e.g. `LCN2MQTT__LCN__HOST=...`)
 2. **`.env` file** in the working directory
-3. **`data/configuration.yaml`**
+3. **YAML file** (`configuration.yaml`)
+
+Settings are loaded in the given priority order. If a certain parameter is set multiple times, the definition with the highest priority overrides.
 
 This means you can keep structural settings in `configuration.yaml` and override credentials via environment variables or the `.env` file without touching the YAML.
 
 ---
 
-## `configuration.yaml` reference
+## Configuration syntax
 
-The file lives at `data/configuration.yaml` relative to the working directory.
-All keys are optional unless marked **(required)**.
+For simplicity, the documentation will only refer to the YAML configuration method.
+
+For the configuration using environment variables, each configuration parameter can be translated using the following syntax:
+
+- environment variables always start with `LCN2MQTT__`
+- keys are converted to uppercase
+- each nesting is converted to a `__` (double underscore)
+- the parameters are passed as they are (case sesnitive)
+
+#### Example:
+
+The following yaml configuration configures the unit of variable 3 and the ramp (transition) of output 1 of module 7 in segment 0.
 
 ```yaml
-# MQTT topic prefix — used as the base for all published topics.
-# Default: "lcn2mqtt"
-identifier: "lcn2mqtt"
 
-# Logging verbosity: DEBUG, INFO, WARNING, ERROR
-# Default: "INFO"
-log_level: "INFO"
 
-# ── LCN-PCHK gateway ────────────────────────────────────────────────────────
-lcn:
-  host: "192.168.1.10"        # (required) Hostname or IP of the LCN-PCHK gateway
-  port: 4114                  # Default: 4114
-  username: "admin"           # (required)
-  password: "secret"          # (required)
-  dim_mode: "STEPS200"        # Dimming resolution: STEPS50 or STEPS200. Default: STEPS200
-  sk_num_tries: 0             # Number of segment coupler scan retries. Default: 0
-  acknowledge_commands: false  # Request acknowledgement for sent commands. Default: false
-
-# ── MQTT broker ──────────────────────────────────────────────────────────────
-mqtt:
-  host: "192.168.1.20"        # (required) Hostname or IP of the MQTT broker
-  port: 1883                  # Default: 1883
-  username: null              # Optional
-  password: null              # Optional
-  qos: 0                      # MQTT QoS level (0, 1 or 2). Default: 0
-
-# ── Home Assistant MQTT Discovery ────────────────────────────────────────────
-homeassistant:
-  enabled: false              # Enable HA MQTT Discovery. Default: false
-  prefix: "homeassistant"     # HA discovery topic prefix. Default: "homeassistant"
-  scan_modules: true          # Scan the LCN bus for modules on startup. Default: true
-
-# ── Per-device configuration ─────────────────────────────────────────────────
-# Key format: m<segment><address>  (e.g. m000007 = segment 0, address 7)
-devices:
+device:
   m000007:
-    # Output overrides
-    output1:
-      transition: 2000        # Default transition time in milliseconds
-
-    # Variable unit overrides (celsius, fahrenheit, lux, percent, native, …)
     variable3:
       unit: "celsius"
-    setpoint1:
+
+    output1:
+      transition: 0
+```
+
+When definig these parameters using environment variables, it translates to two variables:
+```
+LCN2MQTT__M000007__VARIABLE3__UNIT=celsius
+LCN2MQTT__M000007__OUTPUT1__TRANSITION=0
+```
+---
+
+## Configuration
+
+### Basic parameters
+
+```yaml
+# Example configuration entry:
+log_level: "INFO"
+retained_broker_states: true
+```
+
+**Configuration variables:**
+- **log_level** (Optional): The applications's log level [`DEBUG`, `INFO`, `WARING`, `ERROR`]. Default is `"INFO"`
+- **retained_broker_states** (Optional): 
+
+
+### LCN parameters
+
+```yaml
+# Example configuration entry:
+lcn:
+  host: 192.168.1.20
+  port: 4114
+  username: lcn_username
+  password: lcn_password
+  dim_mode: "STEP200"
+  sk_num_tries: 0
+  acknowledge_commands: false
+```
+
+**Configuration variables:**
+- **host** (Required): The address (IP or DNS hostname) of the LCN-PCHK gateway.
+- **port** (Optional): The port of the LCN-PCHK gateway. Default is `4114`.
+- **username** (Required): Username to connect to the LCN-PCHK.gateway.
+- **password** (Required): Password to connect to the LCN-PCHK. gateway.
+- **dim_mode** (Optional): The number of dimming steps for output ports - as configured in the LCN installation. Possible values: [`STEPS50`, `STEPS200`]. Default is `STEPS200`.
+- **sk_num_tries** (Optional): The number of attempts to scan for a segment couler. If no segment coupler is present in the LCN installation, this number should be 0. Default is `0`.
+- **acknowledge_commands** (Optional): If set to `true`, lcn2mqtt requests acknowledge commands from LCN devices to ensure, the message has been received and processed correctly. Usually only for testing purposes. Will significiantly increase bus traffic Default: `false`
+
+### MQTT parameters
+
+```yaml
+# Example configuration entry:
+lcn:
+  host: 192.168.1.30
+  port: 1883
+  username: lcn_username
+  password: lcn_password
+  qos: 0
+  base_topic: lcn2mqtt
+```
+
+**Configuration variables:**
+- **host** (Required): The address (IP or DNS hostname) of the MQTT broker.
+- **port** (Optional): The port of the MQTT broker. Default is `1883`.
+- **username** (Required): Username to connect to the MQTT broker.
+- **password** (Required): Password to connect to the MQTT broker.
+- **qos** (Optional): The MQTT Quality of Service (QoS) level. Default is `0`.
+- **base_topic** (Optional): The base topic for all MQTT messages. If multiple lcn2mqtt services are running, this can be used to differnetiate their MQTT messages. Default is `lcn2mqtt`.
+
+
+### Home Assistant Discovery parameters
+
+```yaml
+# Example configuration entry:
+homeassistant:
+  enabled: true
+  port: 1883
+  username: lcn_username
+  password: lcn_password
+  qos: 0
+  base_topic: lcn2mqtt
+```
+
+**Configuration variables:**
+- **enabled** (Optional): Enable MQTT discovery messages.
+- **prefix** (Optional): The topic prefix for MQTT discovery messages. Default is `homeassistant`.
+- **scan_modules** (Optional): Scan for modules on the LCN bus automatically and publish their standard configuration using MQTT discovery messages. Default: `true`
+
+
+### Devices parameters
+
+The `devices` key holds a map of per-module configuration. Each entry is keyed by the module/group address in the format `<m/g><segment><address>` (zero-padded to 6 digits), e.g.
+- `m000007` = module, segment 0, address 7
+- `g005010` = group, segment 5, address 10
+
+LCN modules are configured and programmed with the LCN-Pro software. lcn2mqtt cannot read this configuration through the LCN-PCHK gateway, so you need to describe each module's components and their behavior here.
+
+```yaml
+# Example configuration entry:
+devices:
+  m000007:
+    output1:
+      transition: 2000
+
+    variable3:
       unit: "celsius"
 
-    # HA discovery for this module
     homeassistant:
-      # Which LCN ports to auto-expose. Supports wildcards.
-      # Default when omitted: output1, output2, relay1–relay8
-      include: ["output*", "relay*", "variable1"]
-      # Ports to exclude from the include set. Supports wildcards.
-      exclude: ["relay5", "relay6", "relay7", "relay8"]
-
-      # Manually defined entities (supplement or override auto-exposed ones)
-      lights:
-        living_room:
-          name: "Living Room Light"
-          target: "output1"         # output1–output4
-
-      switches:
-        kitchen_socket:
-          name: "Kitchen Socket"
-          target: "relay3"          # relay1–relay8
-
-      sensors:
-        temperature:
-          name: "Temperature"
-          source: "variable3"       # variable1–12, setpoint1–2, threshold*, led1–12
-
-      binary_sensors:
-        window_contact:
-          name: "Window Contact"
-          source: "binsensor1"      # binsensor1–binsensor8
-
-      numbers:
-        heating_setpoint:
-          name: "Heating Setpoint"
-          target: "setpoint1"       # variable1–12, setpoint1–2, threshold*
-
-      selects:
-        status_led:
-          name: "Status LED"
-          target: "led1"            # led1–led12
-
-      covers:
-        living_room_blind:
-          name: "Living Room Blind"
-          target: "motor1"          # motor1–motor4
-
-      climates:
-        thermostat:
-          name: "Thermostat"
-          temperature: "r1varsetpoint"      # setpoint: r1varsetpoint or r2varsetpoint
-          current_temperature: "variable3"  # variable: variable1–variable12
+      ...
 ```
 
----
+#### Outputs:
 
-## Environment variables
+(applies to: `output1`-`output4`)
 
-All settings from `configuration.yaml` can be set or overridden via environment variables.
-The prefix is `LCN2MQTT__` and nested keys are separated by `__` (double underscore).
+- **transition** (Optional): Default transition time in milliseconds for dimming commands sent to this output port.
 
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `LCN2MQTT__IDENTIFIER` | `lcn2mqtt` | MQTT topic prefix |
-| `LCN2MQTT__LOG_LEVEL` | `INFO` | Log level |
-| `LCN2MQTT__LCN__HOST` | — | LCN-PCHK hostname / IP **(required)** |
-| `LCN2MQTT__LCN__PORT` | `4114` | LCN-PCHK port |
-| `LCN2MQTT__LCN__USERNAME` | — | LCN-PCHK username **(required)** |
-| `LCN2MQTT__LCN__PASSWORD` | — | LCN-PCHK password **(required)** |
-| `LCN2MQTT__LCN__DIM_MODE` | `STEPS200` | Dimming resolution (`STEPS50` or `STEPS200`) |
-| `LCN2MQTT__LCN__SK_NUM_TRIES` | `0` | Segment coupler scan retries |
-| `LCN2MQTT__LCN__ACKNOWLEDGE_COMMANDS` | `false` | Request command acknowledgement |
-| `LCN2MQTT__MQTT__HOST` | — | MQTT broker hostname / IP **(required)** |
-| `LCN2MQTT__MQTT__PORT` | `1883` | MQTT broker port |
-| `LCN2MQTT__MQTT__USERNAME` | — | MQTT username |
-| `LCN2MQTT__MQTT__PASSWORD` | — | MQTT password |
-| `LCN2MQTT__MQTT__QOS` | `0` | MQTT QoS level |
-| `LCN2MQTT__HOMEASSISTANT__ENABLED` | `false` | Enable HA MQTT Discovery |
-| `LCN2MQTT__HOMEASSISTANT__PREFIX` | `homeassistant` | HA discovery prefix |
-| `LCN2MQTT__HOMEASSISTANT__SCAN_MODULES` | `true` | Scan LCN bus on startup |
 
-> Complex settings such as per-device config and entity definitions are best expressed in `configuration.yaml`, however they can be set via environment variables.
+#### Variable:
 
----
+(applies to: `variable1`–`variable12`, `setpoint1`, `setpoint2`, and `threshold*` ports)
 
-## `.env` file
+- **unit** (Optional): Physical unit for the variable value. Accepted values: `celsius`, `kelvin`, `fahrenheit`, `lux_t`, `lux_i`, `meterpersecond`, `percent`, `ppm`, `volt`, `ampere`, `degree`, `native`. Default is `native`.
 
-lcn2mqtt automatically loads a `.env` file from the working directory (or the project root when using Docker). This is the recommended way to supply secrets without embedding them in `configuration.yaml` or the shell environment.
 
-**Example `.env`:**
+#### Motor:
 
-```dotenv
-LCN2MQTT__LCN__HOST=192.168.1.10
-LCN2MQTT__LCN__USERNAME=admin
-LCN2MQTT__LCN__PASSWORD=s3cret!
-LCN2MQTT__MQTT__HOST=192.168.1.20
-LCN2MQTT__MQTT__USERNAME=mqttuser
-LCN2MQTT__MQTT__PASSWORD=mqttpass
-```
+(applies to: `motor1`-`motor4`, `motor_outputs`)
+
+- **position_mode** (Optional): The positioning mode for the motor port. Accepted values for `motor1`-`motor4`: `module`, `bs4`, `none`. Accepted values for `motor_outputs`: `module`, `none`. Default is `none`
+- **reverse_time** (Optional): The reverse time for the chosen motor. Only applicable for `motor_outputs`. Default is `rt70`
+
+
+#### Home Assistant Discovery overrides
+
+The `homeassistant` subsection controls which LCN ports are exposed via MQTT Discovery and how they appear in Home Assistant.
+
+The detailed description of the homeassistant key is documented [here](Homeassistant).
 
 **Tips:**
 
-- Keep `.env` out of version control.
 - Use `configuration.yaml` for structural settings (devices, entities) and `.env` for credentials.
-- When running with Docker Compose, the `.env` file is passed to the container via `env_file: .env` in `compose.yaml`.
+- When running with Docker Compose, the `.env` file is passed to the container.
