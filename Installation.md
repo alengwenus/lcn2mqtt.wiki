@@ -1,16 +1,5 @@
 # Installation
 
-## Prerequisites
-
-| Requirement | Notes |
-|-------------|-------|
-| **LCN-PCHK gateway** | Provides TCP/IP access to the LCN bus. Required. |
-| **MQTT broker** | e.g. [Mosquitto](https://mosquitto.org/). Required. |
-| **Docker** ≥ 24 | For the recommended Docker deployment. |
-| **Python** ≥ 3.13 | For a local installation without Docker. |
-
----
-
 ## Docker (recommended)
 
 ### 1. Clone the repository

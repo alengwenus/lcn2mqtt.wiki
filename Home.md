@@ -10,13 +10,11 @@
 ## Features
 
 - **Bidirectional** — synchronises LCN device states to MQTT and routes MQTT commands back to LCN
+- **Comprehensive LCN support** — outputs (dimmable), relays, LEDs, binary sensors, variables, regulators, thresholds, and motor/blind controls
 - **Home Assistant MQTT Discovery** — automatic device and entity discovery without manual HA configuration
-- **Comprehensive LCN support** — outputs (dimmable), relays, LEDs, binary sensors, variables, setpoints, thresholds, and motor/blind controls
-- **All major HA entity types** — `light`, `switch`, `sensor`, `binary_sensor`, `number`, `select`, `cover`, `climate`
 - **Flexible configuration** — YAML file plus environment variable overrides; sensitive credentials via `.env` file
 - **Docker-ready** — multi-stage Dockerfile and `compose.yaml` included for zero-configuration deployment
 - **Pure asyncio** — single-process, non-blocking architecture built on `pypck` and `aiomqtt`
-- **MIT licensed** — open-source
 
 ---
 
