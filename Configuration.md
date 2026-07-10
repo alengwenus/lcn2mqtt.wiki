@@ -46,7 +46,7 @@ LCN2MQTT__M000007__OUTPUT1__TRANSITION=0
 ```
 ---
 
-## Configuration
+## Parameter configuration
 
 ### Basic parameters
 

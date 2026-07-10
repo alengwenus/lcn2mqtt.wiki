@@ -60,7 +60,7 @@ docker compose up -d
 
 ## Portainer
 
-If you are already running [Portainer](https://www.portainer.io/) (≥ 2.28.0), you can deploy lcn2mqtt directly from the Git repository as a stack. Portainer handles building the image, managing the container lifecycle, and can automatically redeploy on new commits.
+If you are already running [Portainer](https://www.portainer.io/) (≥ 2.28.0), you can deploy lcn2mqtt directly from the Git repository as a stack. Portainer handles building the image, managing the container lifecycle, and can automatically redeploy on new versions.
 
 ### 1. Create a new stack
 
