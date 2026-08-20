@@ -27,3 +27,16 @@
 - [Include and Exclude](Homeassistant#include-and-exclude)
 - [Manually defined entities](Homeassistant#manually-defined-entities)
 - [Entity configuration variables](Homeassistant#entity-configuration-variables)
+
+
+**[MQTT Topics](MQTT-Topics)**
+- [Output Ports](MQTT-Topics#output-ports)
+- [Relays](MQTT-Topics#relays)
+- [Binary Sensors](MQTT-Topics#binary-sensors)
+- [LED Status Outputs](MQTT-Topics#led-status-outputs)
+- [Motors (via Relays)](MQTT-Topics#motors-via-relays)
+- [Motor (via Outputs)](MQTT-Topics#motor-via-outputs)
+- [Variables](MQTT-Topics#variables)
+- [Setpoints](MQTT-Topics#setpoints)
+- [Thresholds](MQTT-Topics#thresholds)
+- [Extra / Raw Commands](MQTT-Topics#extra--raw-commands)
