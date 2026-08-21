@@ -177,6 +177,7 @@ The reported value and the set payload are both expressed in the unit configured
 |-------|---------|-------------|
 | `variable/{n}/set` | Float | Set variable `{n}` to an absolute value (in the configured unit) |
 | `variable/{n}/shift` | Float | Shift the current value of variable `{n}` by a relative amount (in the configured unit) |
+| `variable/{n}/get` | None | Request the current value of variable `{n}` from the device; result is published to `variable/{n}/state` |
 
 ---
 
@@ -201,6 +202,7 @@ Regulator setpoints (1–2) used to control heating/cooling regulators. Each set
 | `setpoint/{n}/shift` | Float | Shift the current value of setpoint `{n}` (relative to the current value) |
 | `setpoint/{n}/offset` | Float | Shift setpoint `{n}` relative to its programmed value |
 | `setpoint/{n}/lock` | `on` / `off` / Float | Lock or unlock the regulator. When a float value is given, the regulator is locked at that value. |
+| `setpoint/{n}/get` | None | Request the current value of setpoint `{n}` from the device; results are published to `setpoint/{n}/state` and `setpoint/{n}/locked` |
 
 ---
 
@@ -224,6 +226,7 @@ Threshold registers are used for trigger comparisons. LCN modules support up to 
 | `threshold/{r}/{n}/shift` | Float | Shift the current threshold value by a relative amount |
 | `threshold/{r}/{n}/offset` | Float | Shift the threshold relative to its programmed value |
 | `threshold/{r}/{n}/lock` | `on` / `off` | Lock or unlock the threshold |
+| `threshold/{r}/get` | None | Request the current values of all thresholds in register `{r}` from the device; results are published to `threshold/{r}/{n}/state` |
 
 ---
 
