@@ -230,6 +230,27 @@ Threshold registers are used for trigger comparisons. LCN modules support up to 
 
 ---
 
+## Logic Operations
+
+Logic operations (1–4) combine the led states of a module using logic operators. Each logic operation reports whether `none`, `some`, or `all` of its chained inputs evaluate to true.
+
+#### Published topics
+
+> The retained payload of `logic_op/{n}/state` is also read at startup when `retained_broker_states: true`.
+
+| Topic | Payload | Description |
+|-------|---------|-------------|
+| `logic_op/{n}/state` | `none` / `some` / `all` | Current state of logic operation `{n}` (1–4) |
+
+#### Command topics
+
+| Topic | Payload | Description |
+|-------|---------|-------------|
+| `logic_op/{n}/get` | None | Request the current state of logic operation `{n}` from the device; result is published to `logic_op/{n}/state` |
+| `logic_op/get` | None | Request the current state of all logic operations (1–4); results are published to `logic_op/{n}/state` |
+
+---
+
 ## Extra / Raw Commands
 
 These topics provide low-level access to LCN features.
