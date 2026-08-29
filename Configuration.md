@@ -88,11 +88,11 @@ lcn:
 
 ```yaml
 # Example configuration entry:
-lcn:
+mqtt:
   host: 192.168.1.30
   port: 1883
-  username: lcn_username
-  password: lcn_password
+  username: mqtt_username
+  password: mqtt_password
   qos: 0
   base_topic: lcn2mqtt
 ```
