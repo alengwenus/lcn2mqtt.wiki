@@ -58,7 +58,7 @@ retained_broker_states: true
 
 **Configuration variables:**
 - **log_level** (Optional): The applications's log level [`DEBUG`, `INFO`, `WARING`, `ERROR`]. Default is `"INFO"`
-- **retained_broker_states** (Optional): 
+- **retained_broker_states** (Optional):
 
 
 ### LCN parameters
@@ -88,22 +88,27 @@ lcn:
 
 ```yaml
 # Example configuration entry:
-lcn:
+mqtt:
   host: 192.168.1.30
   port: 1883
-  username: lcn_username
-  password: lcn_password
+  username: mqtt_username
+  password: mqtt_password
   qos: 0
   base_topic: lcn2mqtt
+  transport: tcp
 ```
 
 **Configuration variables:**
 - **host** (Required): The address (IP or DNS hostname) of the MQTT broker.
 - **port** (Optional): The port of the MQTT broker. Default is `1883`.
-- **username** (Required): Username to connect to the MQTT broker.
-- **password** (Required): Password to connect to the MQTT broker.
+- **username** (Optional): Username to connect to the MQTT broker.
+- **password** (Optional): Password to connect to the MQTT broker.
 - **qos** (Optional): The MQTT Quality of Service (QoS) level. Default is `0`.
 - **base_topic** (Optional): The base topic for all MQTT messages. If multiple lcn2mqtt services are running, this can be used to differnetiate their MQTT messages. Default is `lcn2mqtt`.
+- **transport** (Optional): The transport protocol used to connect to the MQTT broker. Accepted values: [`tcp`, `websockets`, `unix`]. Default is `tcp`.
+  - `tcp` — standard TCP connection (default).
+  - `websockets` — connect via WebSocket, useful when the broker is only reachable via a WebSocket endpoint (e.g. through a reverse proxy).
+  - `unix` — connect via a Unix domain socket; set **host** to the socket path in this case.
 
 
 ### Home Assistant Discovery parameters
